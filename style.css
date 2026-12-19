@@ -1,0 +1,117 @@
+:root {
+  --fond: #0A0E17; --carte: #0F1626; --bord: #1F2A3D; --texte: #EAF0F7; --doux: #93A1B5; --cyan: #3DE8D8;
+  --commun: #8A94A6; --rare: #4DA3FF; --epique: #B36BFF; --legendaire: #F2C14E; --mythique: #FF4FD8;
+  --holo: linear-gradient(120deg, #FF4FD8, #3DE8D8, #B36BFF, #F2C14E, #FF4FD8);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--fond); color: var(--texte); font-family: Inter, system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+#app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+.entete { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: flex-end; padding: calc(14px + env(safe-area-inset-top)) 18px 12px; background: rgba(10,14,23,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
+.sur-titre { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); }
+h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; margin: 0; }
+h1 { font-size: 28px; line-height: 1; }
+h2 { font-size: 20px; margin: 22px 0 10px; }
+.solde { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #3a3420; background: #17140A; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; color: var(--legendaire); }
+.piece { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE7A0, #F2C14E 60%, #B88A1E); }
+main { flex: 1; padding: 6px 16px calc(96px + env(safe-area-inset-bottom)); }
+.onglets { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: #0B111D; border-top: 1px solid var(--bord); z-index: 6; }
+.onglets button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--doux); padding: 4px 0; }
+.onglets svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.onglets .actif { color: var(--cyan); }
+.bloc { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 16px; margin-top: 14px; }
+.bloc p { margin: 6px 0 0; color: var(--doux); font-size: 13px; line-height: 1.45; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--cyan); color: #0A0E17; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .5px; text-transform: uppercase; }
+.bouton.secondaire { background: transparent; color: var(--cyan); border: 1px solid var(--cyan); }
+.bouton.danger { background: transparent; color: #FF6B6B; border: 1px solid #FF6B6B; }
+.bouton:disabled { opacity: .4; cursor: default; }
+.bouton.large { width: 100%; }
+.du-jour { display: flex; align-items: center; gap: 14px; border-color: #3a3420; background: linear-gradient(135deg, #17140A, #0F1626); }
+.du-jour .texte { flex: 1; }
+.du-jour h3 { font-size: 20px; color: var(--legendaire); }
+.pastilles { display: flex; gap: 5px; margin-top: 8px; }
+.pastilles span { width: 22px; height: 6px; border-radius: 3px; background: #2A3650; }
+.pastilles span.plein { background: var(--legendaire); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stat { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 10px; text-align: center; }
+.stat b { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; color: var(--cyan); }
+.stat span { font-size: 11px; color: var(--doux); }
+
+/* Paquets illustrés */
+.rayon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.paquet-carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.paquet-carte small { color: var(--doux); font-size: 12px; min-height: 30px; }
+.paquet-carte .bouton { width: 100%; height: 42px; font-size: 17px; }
+.sachet { position: relative; width: 120px; height: 180px; border-radius: 6px; overflow: hidden; background: var(--sachet, #101B33); box-shadow: 0 12px 20px rgba(0,0,0,.5); clip-path: polygon(0 3%, 6% 0, 12% 3%, 18% 0, 24% 3%, 30% 0, 36% 3%, 42% 0, 48% 3%, 54% 0, 60% 3%, 66% 0, 72% 3%, 78% 0, 84% 3%, 90% 0, 96% 3%, 100% 0, 100% 97%, 94% 100%, 88% 97%, 82% 100%, 76% 97%, 70% 100%, 64% 97%, 58% 100%, 52% 97%, 46% 100%, 40% 97%, 34% 100%, 28% 97%, 22% 100%, 16% 97%, 10% 100%, 4% 97%, 0 100%); }
+.sachet::before { content: ''; position: absolute; inset: 14px 10px 44px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.22), transparent 55%), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px); }
+.sachet::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.2) 48%, transparent 60%); background-size: 260% 100%; animation: reflet 3.6s ease-in-out infinite; }
+.sachet img { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.sachet .nom { position: absolute; left: 0; right: 0; bottom: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.sachet .compte { position: absolute; left: 0; right: 0; bottom: 3px; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,.75); }
+@keyframes reflet { 0%, 40% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+/* Cartes joueurs */
+.carte-joueur { --rc: var(--commun); position: relative; width: 100%; aspect-ratio: 2 / 3; padding: 2px; border-radius: 10px; background: var(--rc); }
+.carte-joueur.r-rare { --rc: var(--rare); } .carte-joueur.r-epique { --rc: var(--epique); } .carte-joueur.r-legendaire { --rc: var(--legendaire); }
+.carte-joueur.r-mythique { --rc: var(--mythique); background: var(--holo); background-size: 300% 300%; animation: holo 3s linear infinite; }
+.carte-joueur .int { position: relative; height: 100%; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #172238, #0D1220 70%); display: flex; flex-direction: column; }
+.carte-joueur .photo { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.carte-joueur .photo img.portrait { width: 88%; aspect-ratio: 1; object-fit: cover; border-radius: 6px 6px 0 0; }
+.carte-joueur .photo .silhouette { width: 70%; opacity: .5; }
+.carte-joueur .poste { position: absolute; left: 6px; top: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; color: var(--rc); text-shadow: 0 1px 3px #000; }
+.carte-joueur .logos { position: absolute; right: 5px; top: 5px; display: flex; flex-direction: column; gap: 3px; }
+.carte-joueur .logos img { width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 1px 2px #000); }
+.carte-joueur .bas { padding: 5px 4px 6px; text-align: center; border-top: 2px solid var(--rc); background: #0B111D; }
+.carte-joueur .nom { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.carte-joueur .rang { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--rc); text-transform: uppercase; }
+.carte-joueur.r-mythique .rang { color: var(--mythique); }
+.carte-joueur .badge-nb { position: absolute; left: 5px; bottom: 34px; font-size: 10px; font-weight: 700; color: #0A0E17; background: var(--rc); padding: 1px 5px; border-radius: 4px; }
+.carte-joueur.grande .nom { font-size: 26px; } .carte-joueur.grande .rang { font-size: 12px; } .carte-joueur.grande .poste { font-size: 24px; left: 10px; top: 8px; }
+.carte-joueur.grande .logos img { width: 32px; height: 32px; } .carte-joueur.grande { padding: 3px; border-radius: 14px; } .carte-joueur.grande .int { border-radius: 11px; }
+.carte-joueur.halo { animation: halo 2.4s ease-in-out infinite; }
+.carte-joueur.r-mythique.halo { animation: holo 3s linear infinite, halo 2.4s ease-in-out infinite; }
+@keyframes holo { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+@keyframes halo { 0%, 100% { filter: drop-shadow(0 0 8px var(--rc)); } 50% { filter: drop-shadow(0 0 22px var(--rc)); } }
+
+/* Collection */
+.filtres { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 12px 0 4px; }
+.filtres::-webkit-scrollbar { display: none; }
+.filtres button { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--bord); background: transparent; color: var(--doux); font-size: 12px; font-weight: 600; }
+.filtres button.actif { background: var(--cyan); border-color: var(--cyan); color: #0A0E17; }
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.grille .carte-joueur { border: 0; }
+.vide { text-align: center; color: var(--doux); padding: 40px 10px; font-size: 14px; }
+.compteur { font-size: 12px; color: var(--doux); margin-top: 8px; }
+
+/* Ouverture */
+.ouverture { position: fixed; inset: 0; z-index: 20; background: radial-gradient(circle at 50% 40%, #13203A, #05070C 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; }
+.ouverture[hidden] { display: none; }
+.ouverture .scene { width: min(260px, 70vw); display: flex; justify-content: center; }
+.ouverture .scene .carte-joueur { width: 100%; }
+.ouverture .info { min-height: 20px; font-size: 13px; color: var(--doux); text-align: center; }
+.ouverture .info b { color: var(--legendaire); }
+.ouverture .actions { display: flex; gap: 10px; width: min(340px, 90vw); }
+.ouverture .actions .bouton { flex: 1; }
+.ouverture .sachet { width: 170px; height: 255px; }
+.ouverture .sachet img { width: 64px; height: 64px; top: 76px; }
+.ouverture .sachet .nom { font-size: 26px; bottom: 20px; }
+.ouverture.noir { background: #000; }
+.tremble { animation: tremble .12s linear 9; }
+@keyframes tremble { 0%, 100% { transform: none; } 25% { transform: translateX(-5px) rotate(-2deg); } 75% { transform: translateX(5px) rotate(2deg); } }
+.entree { animation: entree .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes entree { from { transform: translateX(120px) rotate(6deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.recap { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; width: min(440px, 94vw); max-height: 60vh; overflow-y: auto; }
+.recap .carte-joueur { animation: entree .4s ease-out backwards; }
+.toucher { background: none; border: 0; padding: 0; width: 100%; }
+.details { position: fixed; inset: 0; z-index: 15; background: rgba(5,7,12,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; }
+.details .scene { width: min(260px, 70vw); }
+.details p { margin: 0; color: var(--doux); font-size: 13px; text-align: center; }
+.chargement { position: fixed; inset: 0; z-index: 30; background: var(--fond); display: flex; align-items: center; justify-content: center; color: var(--doux); font-size: 14px; }
+.chargement[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .sachet::after, .carte-joueur.r-mythique, .halo, .tremble, .entree, .recap .carte-joueur { animation: none !important; } }
+
+.sachet.mini { width: 70px; height: 104px; flex: 0 0 auto; }
+.sachet.mini::before { inset: 10px 7px 10px; }
+.sachet.mini img { top: 34px; width: 32px; height: 32px; }
+.sachet.mini .nom, .sachet.mini .compte { display: none; }
+.carte-joueur .logos img.logo-ligue { background: #fff; border-radius: 4px; padding: 2px; }
