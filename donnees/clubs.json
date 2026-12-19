@@ -1,0 +1,275 @@
+{
+  "Angers": {
+    "id": 77,
+    "nom": "Angers",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Auxerre": {
+    "id": 108,
+    "nom": "Auxerre",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Le Havre": {
+    "id": 111,
+    "nom": "Le Havre",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Le Mans": {
+    "id": 1298,
+    "nom": "Le Mans",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Stade Brestois 29": {
+    "id": 106,
+    "nom": "Stade Brestois 29",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Lille": {
+    "id": 79,
+    "nom": "Lille",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Lorient": {
+    "id": 97,
+    "nom": "Lorient",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Lyon": {
+    "id": 80,
+    "nom": "Lyon",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Marseille": {
+    "id": 81,
+    "nom": "Marseille",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Monaco": {
+    "id": 91,
+    "nom": "Monaco",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Nice": {
+    "id": 84,
+    "nom": "Nice",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Paris FC": {
+    "id": 114,
+    "nom": "Paris FC",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Rennes": {
+    "id": 94,
+    "nom": "Rennes",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Strasbourg": {
+    "id": 95,
+    "nom": "Strasbourg",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Toulouse": {
+    "id": 96,
+    "nom": "Toulouse",
+    "comp": [
+      "Ligue 1"
+    ]
+  },
+  "Lens": {
+    "id": 116,
+    "nom": "Lens",
+    "comp": [
+      "Ligue 1",
+      "Ligue des champions"
+    ]
+  },
+  "Paris Saint Germain": {
+    "id": 85,
+    "nom": "Paris Saint Germain",
+    "comp": [
+      "Ligue 1",
+      "Ligue des champions"
+    ]
+  },
+  "Bournemouth": {
+    "id": 35,
+    "nom": "Bournemouth",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Brentford": {
+    "id": 55,
+    "nom": "Brentford",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Brighton": {
+    "id": 51,
+    "nom": "Brighton",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Chelsea": {
+    "id": 49,
+    "nom": "Chelsea",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Coventry": {
+    "id": 1346,
+    "nom": "Coventry",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Crystal Palace": {
+    "id": 52,
+    "nom": "Crystal Palace",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Everton": {
+    "id": 45,
+    "nom": "Everton",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Fulham": {
+    "id": 36,
+    "nom": "Fulham",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Hull City": {
+    "id": 64,
+    "nom": "Hull City",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Ipswich": {
+    "id": 57,
+    "nom": "Ipswich",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Leeds": {
+    "id": 63,
+    "nom": "Leeds",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Newcastle": {
+    "id": 34,
+    "nom": "Newcastle",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Nottingham Forest": {
+    "id": 65,
+    "nom": "Nottingham Forest",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Sunderland": {
+    "id": 746,
+    "nom": "Sunderland",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Tottenham": {
+    "id": 47,
+    "nom": "Tottenham",
+    "comp": [
+      "Premier League"
+    ]
+  },
+  "Arsenal": {
+    "id": 42,
+    "nom": "Arsenal",
+    "comp": [
+      "Premier League",
+      "Ligue des champions"
+    ]
+  },
+  "Aston Villa": {
+    "id": 66,
+    "nom": "Aston Villa",
+    "comp": [
+      "Premier League",
+      "Ligue des champions"
+    ]
+  },
+  "Liverpool": {
+    "id": 40,
+    "nom": "Liverpool",
+    "comp": [
+      "Premier League",
+      "Ligue des champions"
+    ]
+  },
+  "Manchester City": {
+    "id": 50,
+    "nom": "Manchester City",
+    "comp": [
+      "Premier League",
+      "Ligue des champions"
+    ]
+  },
+  "Manchester United": {
+    "id": 33,
+    "nom": "Manchester United",
+    "comp": [
+      "Premier League",
+      "Ligue des champions"
+    ]
+  },
+  "Estac Troyes": {
+    "id": 110,
+    "nom": "Estac Troyes",
+    "comp": [
+      "Ligue 1"
+    ]
+  }
+}
