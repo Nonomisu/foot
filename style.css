@@ -56,7 +56,8 @@ main { flex: 1; padding: 6px 16px calc(96px + env(safe-area-inset-bottom)); }
 .carte-joueur.r-mythique { --rc: var(--mythique); background: var(--holo); background-size: 300% 300%; animation: holo 3s linear infinite; }
 .carte-joueur .int { position: relative; height: 100%; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #172238, #0D1220 70%); display: flex; flex-direction: column; }
 .carte-joueur .photo { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.carte-joueur .photo img.portrait { width: 88%; aspect-ratio: 1; object-fit: cover; border-radius: 6px 6px 0 0; }
+.carte-joueur .photo img.portrait { width: 100%; aspect-ratio: 1; object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.carte-joueur .photo::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 120%; height: 70%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--rc) 35%, transparent), transparent 65%); }
 .carte-joueur .photo .silhouette { width: 70%; opacity: .5; }
 .carte-joueur .poste { position: absolute; left: 6px; top: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; color: var(--rc); text-shadow: 0 1px 3px #000; }
 .carte-joueur .logos { position: absolute; right: 5px; top: 5px; display: flex; flex-direction: column; gap: 3px; }

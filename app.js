@@ -3,7 +3,7 @@
    Données : dossiers donnees/ et images/ du dépôt (collectés par le VPS).
    Sauvegarde : dans le navigateur (localStorage), pour toi seul. */
 
-const VERSION = '0.1';
+const VERSION = '0.2';
 const CLE_SAUVEGARDE = 'foot-test-v1';
 const RANGS = ['commun', 'rare', 'epique', 'legendaire', 'mythique'];
 const NOMS_RANGS = { commun: 'Commun', rare: 'Rare', epique: 'Épique', legendaire: 'Légendaire', mythique: 'Mythique' };
@@ -147,7 +147,7 @@ function encaisser(cartes) {
 /* ---------- Affichage des cartes ---------- */
 const SILHOUETTE = `<svg class="silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#5B6B85"/><path d="M12 100c2-24 18-38 38-38s36 14 38 38z" fill="#5B6B85"/></svg>`;
 function htmlCarte(p, opts = {}) {
-  const photo = sansPhoto.has(p.id) ? SILHOUETTE : `<img class="portrait" src="images/joueurs/${p.id}.png" alt="" loading="lazy" onerror="this.outerHTML='${SILHOUETTE.replace(/"/g, '&quot;')}'">`;
+  const photo = sansPhoto.has(p.id) ? SILHOUETTE : `<img class="portrait" src="images/joueurs-hd/${p.id}.webp" alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='images/joueurs/${p.id}.png'}else{this.outerHTML='${SILHOUETTE.replace(/"/g, '&quot;')}'}">`;
   const classes = ['carte-joueur', 'r-' + p.rang, opts.grande ? 'grande' : '', opts.halo && RANGS.indexOf(p.rang) >= 2 ? 'halo' : '', opts.classe || ''].join(' ');
   return `<div class="${classes}" ${opts.style ? `style="${opts.style}"` : ''}>
     <div class="int">
